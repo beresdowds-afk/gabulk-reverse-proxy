@@ -3,14 +3,10 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 
 const app = express();
 
-// Configuration: Map domains to their target URLs
 const proxies = {
     'gabulkfashionstudio.org.ng': {
         target: 'https://beresdowds-afk.github.io/gabulk-fashion-studio',
         changeOrigin: true,
-        pathRewrite: {
-            '^/': '/',
-        }
     }
 };
 
@@ -25,7 +21,7 @@ app.use((req, res, next) => {
     res.status(404).send('No proxy configured for this domain');
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
     console.log(`Reverse proxy running on port ${PORT}`);
     console.log('Configured domains:', Object.keys(proxies).join(', '));

@@ -1,4 +1,28 @@
-cat > proxy.js << 'EOF'
+const proxies = {
+    // Existing client
+    'gabulkfashionstudio.org.ng': {
+        target: 'https://beresdowds-afk.github.io/gabulk-fashion-studio',
+        changeOrigin: true,
+    },
+    
+    // New client 1
+    'east-forte-fabrications.com': {
+        target: 'https://beresdowds-afk.github.io/east-forte',
+        changeOrigin: true,
+    },
+    
+    // New client 2
+    'fysora-investments.org': {
+        target: 'https://fysora-investments.netlify.app',
+        changeOrigin: true,
+    },
+    
+    // New client 3 - even works with different hosts
+    'client-name.com': {
+        target: 'https://any-hosting-platform.com/client-site',
+        changeOrigin: true,
+    }
+};cat > proxy.js << 'EOF'
 const express = require('express');
 const { createProxyMiddleware } = require('http-proxy-middleware');
 
